@@ -97,6 +97,37 @@
       </div>
     </div>
 
+    <!-- Alert Messages -->
+    @if(session('success'))
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fas fa-check-circle me-2"></i>
+        {{ session('success') }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    @endif
+
+    @if(session('error'))
+      <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-circle me-2"></i>
+        {{ session('error') }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    @endif
+
+    <!-- Tombol Tambah Pertandingan -->
+    <div class="card mb-4">
+      <div class="card-header text-white">
+        <div class="d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">
+            <i class="fas fa-cogs me-2"></i>Kelola Pertandingan
+          </h5>
+          <a href="{{ route('pertandingan.create') }}" class="btn btn-light btn-sm">
+            <i class="fas fa-plus me-1"></i> Tambah Pertandingan
+          </a>
+        </div>
+      </div>
+    </div>
+
     <!-- SOAL 3 & 5: Filter dan Pencarian -->
     <div class="card mb-4">
       <div class="card-header text-white">
@@ -196,6 +227,7 @@
                 <th>Liga</th>
                 <th>Musim</th>
                 <th class="text-end">Harga Tiket</th>
+                <th class="text-center" style="width:120px">Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -238,6 +270,30 @@
                     <span class="fw-bold fs-6" style="color:var(--secondary-red);">
                       Rp {{ number_format($m->harga_tiket, 0, ',', '.') }}
                     </span>
+                  </td>
+                  <td class="text-center">
+                    <div class="btn-group" role="group">
+                      <!-- Tombol Edit -->
+                      <a href="{{ route('pertandingan.edit', $m->id) }}" 
+                         class="btn btn-warning btn-sm" 
+                         title="Edit">
+                        <i class="fas fa-edit"></i>
+                      </a>
+                      
+                      <!-- Tombol Delete -->
+                      <form action="{{ route('pertandingan.destroy', $m->id) }}" 
+                            method="POST" 
+                            style="display: inline;"
+                            onsubmit="return confirm('Apakah Anda yakin ingin menghapus pertandingan {{ $m->kode_pertandingan }}?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" 
+                                class="btn btn-danger btn-sm" 
+                                title="Hapus">
+                          <i class="fas fa-trash"></i>
+                        </button>
+                      </form>
+                    </div>
                   </td>
                 </tr>
               @endforeach

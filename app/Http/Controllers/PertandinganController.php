@@ -64,7 +64,7 @@ class PertandinganController extends Controller
      */
     public function create()
     {
-        //
+        return view('pertandingan.create');
     }
 
     /**
@@ -72,7 +72,21 @@ class PertandinganController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'kode_pertandingan' => 'required|string|unique:pertandingan,kode_pertandingan',
+            'tanggal' => 'required|date',
+            'home_team' => 'required|string|max:255',
+            'away_team' => 'required|string|max:255',
+            'stadion' => 'required|string|max:255',
+            'liga' => 'required|string|max:255',
+            'musim' => 'required|string|max:255',
+            'harga_tiket' => 'required|integer|min:0',
+        ]);
+
+        Pertandingan::create($request->all());
+
+        return redirect()->route('pertandingan.index')
+                        ->with('success', 'Pertandingan berhasil ditambahkan!');
     }
 
     /**
@@ -86,24 +100,45 @@ class PertandinganController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit($id)
     {
-        //
+        $pertandingan = Pertandingan::findOrFail($id);
+        return view('pertandingan.edit', compact('pertandingan'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, $id)
     {
-        //
+        $pertandingan = Pertandingan::findOrFail($id);
+        
+        $request->validate([
+            'kode_pertandingan' => 'required|string|unique:pertandingan,kode_pertandingan,' . $id,
+            'tanggal' => 'required|date',
+            'home_team' => 'required|string|max:255',
+            'away_team' => 'required|string|max:255',
+            'stadion' => 'required|string|max:255',
+            'liga' => 'required|string|max:255',
+            'musim' => 'required|string|max:255',
+            'harga_tiket' => 'required|integer|min:0',
+        ]);
+
+        $pertandingan->update($request->all());
+
+        return redirect()->route('pertandingan.index')
+                        ->with('success', 'Pertandingan berhasil diperbarui!');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy($id)
     {
-        //
+        $pertandingan = Pertandingan::findOrFail($id);
+        $pertandingan->delete();
+
+        return redirect()->route('pertandingan.index')
+                        ->with('success', 'Pertandingan berhasil dihapus!');
     }
 }
