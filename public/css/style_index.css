@@ -71,6 +71,25 @@ p {
     color: var(--secondary-red) !important;
 }
 
+/* Logout button styling */
+.navbar-nav .btn-link {
+    color: white !important;
+    font-weight: 500;
+    margin: 0 15px;
+    padding: 0;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .btn-link:hover {
+    color: var(--secondary-red) !important;
+}
+
+.navbar-nav .btn-link:focus {
+    box-shadow: none;
+    outline: none;
+}
+
 .hero-content {
     text-align: center;
     max-width: 800px;
